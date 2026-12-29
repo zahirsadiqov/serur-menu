@@ -1,0 +1,83 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: clamp(257px, min(21.3vw, 33vh), 326px);
+  padding: 1.8rem var(--gutter) 2.25rem;
+  text-align: center;
+}
+.hero::before {
+  content: "";
+  background: url('/images/daglar.webp') center bottom / 100% 118% no-repeat;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: linear-gradient(to top, transparent, #000 9%);
+}
+.hero h1 {
+  font-size: clamp(3.7rem, 5.1vw, 5.25rem);
+  letter-spacing: -.055em;
+  line-height: 1.16;
+  display: flex;
+  align-items: center;
+  gap: .29em;
+  color: #123f2f;
+}
+.branch { width: .91em; fill: currentColor; color: #627d45; margin-top: .1em; }
+.branch:last-child { transform: scaleX(-1); }
+.hero p { margin-top: 8px; font-size: clamp(1rem, 1.22vw, 1.17rem); color: #444f3e; font-weight: 550; }
+.search {
+  display: flex;
+  align-items: center;
+  margin-top: 26px;
+  width: min(100%, 490px);
+  min-height: 54px;
+  padding: 0 5px 0 21px;
+  border-radius: 50px;
+  background-color: #fff;
+  border: 1px solid #2c441219;
+  box-shadow: 0 5px 20px #253d1a14, 0 1px 4px #49330808;
+  color: #707b6d;
+}
+.search:focus-within { box-shadow: 0 0 0 2px #66865d, 0 5px 20px #253d1a14; }
+.search input { background: none; border: 0; outline: 0; min-width: 0; flex: 1; padding: 0 12px; height: 48px; color: var(--text); }
+.search input::placeholder { color: #787d74; opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.filter-toggle {
+  color: var(--green);
+  width: 53px;
+  height: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.filter-toggle::before { position: absolute; left: 0; height: 22px; width: 1px; content: ""; background: #e1e2dc; }
+.filter-toggle.active::after { position: absolute; content: ""; right: 10px; top: 7px; background: #bd7228; width: 8px; height: 8px; border-radius: 50%; }
+@media (min-width: 1091px) and (max-height: 870px) {
+  .hero { min-height: clamp(220px, 100vh - 545px, 274px); padding-block: 21px 27px; }
+  .hero h1 { font-size: clamp(3.5rem, 7.6vh, 4.25rem); }
+  .hero p { margin-top: 5px; font-size: 1rem; }
+  .search { margin-top: 18px; min-height: 50px; }
+}
+@media (max-width: 900px) {
+  .hero { min-height: 250px; }
+  .hero::before { background-size: 110% 110%; }
+  .search { max-width: 425px; }
+}
+@media (max-width: 620px) {
+  .hero { padding-block: 1.7rem 2rem; min-height: 222px; }
+  .hero::before {
+    background-size: 112% 100%;
+    background-image: radial-gradient(ellipse at center 32%, #fff6e9aa 14%, transparent 68%), url('/images/daglar.webp');
+  }
+  .hero h1 { font-size: clamp(2.35rem, 10vw, 3.15rem); gap: .24em; }
+  .branch { width: .74em; }
+  .hero p { margin-top: 6px; font-size: .875rem; max-width: 78%; text-shadow: 0 1px 4px #fff; }
+  .search { margin-top: 25px; min-height: 48px; padding-left: 15px; }
+  .search input { height: 46px; padding-inline: 9px; }
+  .filter-toggle { width: 44px; }
+}

@@ -1,0 +1,36 @@
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  width: min(450px, 92vw);
+  max-height: 92dvh;
+  padding: 0;
+  outline: none;
+  border: none;
+  border-radius: 22px;
+  background-color: var(--canvas);
+  color: inherit;
+  box-shadow: 0 12px 80px #071c1a30;
+  overscroll-behavior: contain;
+}
+dialog[open] { animation: reveal .2s ease-out; }
+dialog::backdrop { background-color: #071f18a1; backdrop-filter: blur(4px); }
+@keyframes reveal { from { opacity: 0; transform: translateY(9px); } }
+.dialog-body { position: relative; }
+.close { position: absolute; top: 18px; right: 18px; background: white; color: var(--green); box-shadow: 0 1px 7px #1e351511; }
+.detail img { width: 100%; aspect-ratio: 1.6; }
+.detail-info, .filters .dialog-body { padding: 25px; }
+.detail-info small { font-size: .9rem; color: var(--green); font-weight: 700; }
+.detail-info h2 { margin: 5px 0 10px; }
+.detail-info p { color: var(--muted); line-height: 1.55; }
+.detail-actions { margin-block: 27px 18px; }
+.detail-info .primary { width: 100%; }
+.filters h2 { margin-bottom: 22px; }
+.check-filter, .budget span, .filter-actions { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.check-filter { padding: 17px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.check-filter svg { color: var(--green); }
+.check-filter input { width: 20px; height: 20px; margin: 0 0 0 auto; cursor: pointer; }
+.budget { display: block; margin: 25px 0; }
+.budget input { display: block; width: 100%; margin: 14px 0 0; cursor: pointer; }
+.filter-actions button { flex: 1; }
